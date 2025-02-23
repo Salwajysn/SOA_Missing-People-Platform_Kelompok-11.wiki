@@ -2,7 +2,7 @@ Berikut adalah desain ERD dari FINDER:
 
 ![ERD (1)](https://github.com/user-attachments/assets/b19f76b7-b95d-4e44-9e8e-8137631f4727)
 
-Berikut adalah struktur database sistem:
+## Struktur Database
 1. **Tabel Users**
 
 Table users berfungsi untuk menyimpan data data user.
@@ -80,3 +80,47 @@ Attribute:
 * message
 * is_read
 * created_at
+
+
+## Relasi Antar Tabel pada Database
+### 1. Relasi antara users dan reports (1:N)
+
+* Deskripsi: Seorang pengguna dapat membuat lebih dari satu laporan orang hilang.
+* Detail Relasi:
+    * Setiap baris di tabel users dapat terhubung dengan beberapa baris di tabel reports.
+    * Kolom user_id pada tabel reports adalah foreign key yang mengacu pada kolom user_id di tabel users.
+
+### 2. Relasi antara missing_persons dan reports (1:N)
+
+* Deskripsi: Setiap data orang hilang dapat memiliki beberapa laporan yang terhubung, karena lebih dari satu pengguna mungkin melaporkan orang yang sama.
+* Detail Relasi:
+    * Setiap baris di tabel missing_persons dapat terhubung dengan beberapa baris di tabel reports.
+    * Kolom missing_id pada tabel reports adalah foreign key yang mengacu pada kolom missing_id di tabel missing_persons.
+
+### 3. Relasi antara found_persons dan claims (1:N)
+
+* Deskripsi: Setiap data orang yang ditemukan dapat memiliki beberapa klaim dari pengguna yang mengidentifikasi orang tersebut.
+* Detail Relasi:
+    * Setiap baris di tabel found_persons dapat terhubung dengan beberapa baris di tabel claims.
+    * Kolom found_id pada tabel claims adalah foreign key yang mengacu pada kolom found_id di tabel found_persons.
+
+### 4. Relasi antara users dan claims (1:N)
+
+* Deskripsi: Seorang pengguna dapat mengajukan lebih dari satu klaim terkait orang yang ditemukan.
+* Detail Relasi:
+    * Setiap baris di tabel users dapat terhubung dengan beberapa baris di tabel claims.
+    * Kolom user_id pada tabel claims adalah foreign key yang mengacu pada kolom user_id di tabel users.
+
+### 5. Relasi antara users dan notifications (1:N)
+
+* Deskripsi: Setiap pengguna dapat menerima beberapa notifikasi terkait laporan atau klaim mereka.
+* Detail Relasi:
+    * Setiap baris di tabel users dapat terhubung dengan beberapa baris di tabel notifications.
+    * Kolom user_id pada tabel notifications adalah foreign key yang mengacu pada kolom user_id di tabel users.
+
+### 6. Relasi antar tabel pendukung
+
+* Relasi reports dengan missing_persons dan users:
+    * Menghubungkan pengguna yang melapor dengan data orang hilang.
+* Relasi claims dengan found_persons dan users:
+    * Menghubungkan klaim pengguna dengan data orang yang ditemukan.
