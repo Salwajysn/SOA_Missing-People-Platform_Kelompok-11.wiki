@@ -1,0 +1,1 @@
+Berikut adalah deskripsi singkat dari struktur database sistem:
